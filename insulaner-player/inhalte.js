@@ -58,7 +58,7 @@ var INHALTE = [
     titel: "Feierabend im Wohnzimmer",
     text: "Jacke aus, Füße hoch – dein Feierabend fängt hier an.",
     gerichte: [
-      { name: "Bier + Frikadelle", beschreibung: "Kölsch oder Bitburger 0,3 l · hausgemachte Frikadelle mit Senf", preis: "6,50 €" },
+      { name: "Bier + Frikadelle", beschreibung: "Kölsch, Bitburger 0,3 l oder alkoholfreies Bier · hausgemachte Frikadelle mit Senf", preis: "6,50 €" },
       { name: "Wein + Chips", beschreibung: "Glas Wein 0,2 l – weiß, rot oder rosé · Kartoffelchips mit drei Dips", preis: "11,90 €" }
     ]
   },
