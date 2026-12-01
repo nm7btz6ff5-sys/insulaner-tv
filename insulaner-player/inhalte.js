@@ -86,7 +86,8 @@ var INHALTE = [
       { name: "Grünkohleintopf", beschreibung: "Mit knusprigem Ciabatta", preis: "9,90 €" },
       { name: "Glühwein rot", beschreibung: "", preis: "3,90 €" },
       { name: "TH König Zwickel", beschreibung: "Frisch vom Fass · 0,3 l", preis: "3,80 €" }
-    ]
+    ],
+    bis: "2027-02-28"
   },
 
   // Mittagstisch – jede Woche Gerichte, Zeitraum und "bis" anpassen
