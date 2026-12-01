@@ -83,7 +83,7 @@ var INHALTE = [
       { name: "Gericht 2", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" },
       { name: "Gericht 3", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" }
     ],
-    suppe: { name: "Tagessuppe", beschreibung: "Wechselt täglich", preis: "5,50 €" },
+    suppe: { name: "Möhrencremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
     aktiv: false
   },
 
