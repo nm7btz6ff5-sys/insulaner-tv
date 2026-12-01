@@ -37,9 +37,9 @@
   Wichtig: Jede Folie endet mit einem Komma, Texte stehen in "Anführungszeichen".
 */
 
-// Wie lange jede Folie stehen bleibt (in Sekunden). 300 = 5 Minuten.
+// Wie lange jede Folie stehen bleibt (in Sekunden). 180 = 3 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
-var STANDARD_SEKUNDEN = 300;
+var STANDARD_SEKUNDEN = 180;
 
 var INHALTE = [
 
