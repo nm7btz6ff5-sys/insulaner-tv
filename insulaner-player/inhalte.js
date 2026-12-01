@@ -26,6 +26,9 @@
   6) Karte – wie Mittagstisch, aber mit eigener Überschrift (z. B. Winteraktion):
      { typ: "karte", label: "...", titel: "...", text: "...", gerichte: [...] },
 
+  7) QR-Codes – große Codes zum Abscannen:
+     { typ: "qr", label: "...", titel: "...", qr: [ { bild: "medien/qr-....svg", name: "...", adresse: "..." } ] },
+
   Optional bei jeder Folie:
      von: "2026-12-01"   -> erst ab diesem Tag zeigen
      bis: "2026-12-26"   -> nach diesem Tag automatisch ausblenden
@@ -71,7 +74,11 @@ var INHALTE = [
     text: "Dein Anlass, unser Wohnzimmer. Wir kümmern uns um Essen, Getränke und alles drumherum.",
     punkte: ["Firmenfeiern", "Geburtstage", "Hochzeiten", "Geschlossene Gesellschaften", "Veranstaltungen"],
     box: { titel: "Ganz oder teilweise", text: "Buch den ganzen Insulaner oder einen Teil davon – ganz wie es zu deiner Feier passt." },
-    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir."
+    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir.",
+    qr: [
+      { bild: "medien/qr-instagram.svg", name: "Instagram", adresse: "@insulaneraachen" },
+      { bild: "medien/qr-website.svg", name: "Website", adresse: "insulaner-aachen.com" }
+    ]
   },
 
   {
@@ -120,6 +127,17 @@ var INHALTE = [
     ],
     suppe: { name: "Möhrencremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
     bis: "2026-12-04"
+  },
+
+  // QR-Codes Instagram & Website
+  {
+    typ: "qr",
+    label: "Bleib in Kontakt",
+    titel: "Folg uns",
+    qr: [
+      { bild: "medien/qr-instagram.svg", name: "Instagram", adresse: "@insulaneraachen" },
+      { bild: "medien/qr-website.svg", name: "Website", adresse: "insulaner-aachen.com" }
+    ]
   },
 
   // Beispiel Plakat – Datei in "medien" legen, dann aktiv: false löschen
