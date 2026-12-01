@@ -129,6 +129,20 @@ var INHALTE = [
     bis: "2026-12-04"
   },
 
+  // Werbung auf unserem Fernseher – für andere Unternehmen
+  {
+    typ: "angebot",
+    label: "Hier ist Platz für",
+    titel: "Deine Werbung",
+    text: "Zeig dein Geschäft oder deine Veranstaltung auf unserem Bildschirm – mitten im Frankenberger Viertel.",
+    punkte: ["Lokale Geschäfte", "Dienstleister", "Veranstaltungen", "Vereine"],
+    box: { titel: "Melde dich bei uns", text: "Sprich uns direkt an oder schreib uns über Instagram oder die Website. Wir finden gemeinsam das passende Format." },
+    qr: [
+      { bild: "medien/qr-instagram.svg", name: "Instagram", adresse: "@insulaneraachen" },
+      { bild: "medien/qr-website.svg", name: "Website", adresse: "insulaner-aachen.com" }
+    ]
+  },
+
   // QR-Codes Instagram & Website
   {
     typ: "qr",
