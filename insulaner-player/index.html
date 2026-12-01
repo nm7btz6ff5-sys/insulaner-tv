@@ -73,6 +73,22 @@
   .gericht .preis { font-size: 2.6rem; font-weight: 700; color: var(--brand-red); white-space: nowrap; }
   .gericht .beschr { font-size: 1.6rem; color: var(--ink-muted); margin-top: .5rem; line-height: 1.35; }
 
+  /* Angebot (z. B. Feiern & Veranstaltungen) */
+  .angebot { display: flex; padding: 4.5rem 5.5rem; gap: 5.5rem; background: var(--surface); }
+  .angebot .links { width: 44%; display: flex; flex-direction: column; }
+  .angebot .logo { width: 14rem; margin-bottom: auto; }
+  .angebot .pille { align-self: flex-start; margin-top: 3.2rem; }
+  .angebot h1 { font-family: var(--display); font-weight: 400; font-size: 7.4rem; line-height: 1; margin: 2rem 0 2.6rem; }
+  .angebot .text { font-size: 2rem; color: var(--ink-muted); line-height: 1.4; margin: 0; }
+  .angebot .kontakt { font-size: 1.7rem; font-weight: 600; margin-top: 2.4rem; }
+  .angebot .rechts { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .punkt { font-size: 2.5rem; font-weight: 700; padding: 1.35rem 0 1.05rem; border-top: 1px solid var(--hairline);
+           display: flex; align-items: center; gap: 1.4rem; }
+  .punkt:before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--brand-red); flex: none; margin-top: -.25rem; }
+  .angebot .box { background: var(--brand-red); color: var(--on-red); border-radius: 1.6rem; padding: 2.1rem 2.4rem 1.9rem; margin-top: 2.4rem; }
+  .angebot .box .name { font-family: var(--display); font-size: 4.6rem; line-height: 1; }
+  .angebot .box .unter { font-size: 1.6rem; margin-top: .9rem; line-height: 1.35; }
+
   /* Hinweise */
   #hinweis { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); background: var(--ink); color: #fff;
              font: 600 18px/1.4 var(--sans); padding: 12px 22px 9px; border-radius: 999px; opacity: 0;
@@ -169,6 +185,18 @@
         '<h1>Mittagstisch</h1><div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' +
         '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' + s + '</div>' +
         '<div class="rechts">' + g + '</div>';
+    } else if (f.typ === 'angebot') {
+      el.className += ' angebot';
+      var pk = '';
+      for (var j = 0; j < (f.punkte || []).length; j++) pk += '<div class="punkt">' + esc(f.punkte[j]) + '</div>';
+      var bx = f.box ? '<div class="box"><div class="name">' + esc(f.box.titel) + '</div>' +
+               (f.box.text ? '<div class="unter">' + esc(f.box.text) + '</div>' : '') + '</div>' : '';
+      el.innerHTML = '<div class="links"><img class="logo" src="logo.png" alt="Insulaner">' +
+        (f.label ? '<span class="pille">' + esc(f.label) + '</span>' : '') +
+        '<h1>' + esc(f.titel) + '</h1>' +
+        (f.text ? '<p class="text">' + esc(f.text) + '</p>' : '') +
+        (f.kontakt ? '<div class="kontakt">' + esc(f.kontakt) + '</div>' : '') + '</div>' +
+        '<div class="rechts">' + pk + bx + '</div>';
     } else {
       el.className += ' aktion';
       el.innerHTML = '<img class="logo" src="logo.png" alt="Insulaner">' +

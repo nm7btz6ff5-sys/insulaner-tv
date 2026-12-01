@@ -19,6 +19,10 @@
   4) Mittagstisch – drei Gerichte plus Tagessuppe:
      { typ: "mittagstisch", zeitraum: "...", gerichte: [...], suppe: {...}, sekunden: 15 },
 
+  5) Angebot – Überschrift links, Stichpunkte rechts, rote Box darunter:
+     { typ: "angebot", label: "...", titel: "...", text: "...", punkte: ["...", "..."],
+       box: { titel: "...", text: "..." }, kontakt: "...", sekunden: 15 },
+
   Optional bei jeder Folie:
      von: "2026-12-01"   -> erst ab diesem Tag zeigen
      bis: "2026-12-26"   -> nach diesem Tag automatisch ausblenden
@@ -47,6 +51,19 @@ var INHALTE = [
     text: "Vier Gänge, auf Wunsch mit passender Getränkebegleitung.",
     bis: "2026-12-31",
     sekunden: 12
+  },
+
+  // Feiern & Veranstaltungen – läuft dauerhaft (kein "bis")
+  // Tipp: bei kontakt deine Telefonnummer oder Mail ergänzen, z. B. "Anfragen: 0241 123456 · feiern@insulaner.de"
+  {
+    typ: "angebot",
+    label: "Jetzt buchbar",
+    titel: "Feiern im Insulaner",
+    text: "Dein Anlass, unser Wohnzimmer. Wir kümmern uns um Essen, Getränke und alles drumherum.",
+    punkte: ["Firmenfeiern", "Geburtstage", "Hochzeiten", "Geschlossene Gesellschaften", "Veranstaltungen"],
+    box: { titel: "Ganz oder teilweise", text: "Buch den ganzen Insulaner oder einen Teil davon – ganz wie es zu deiner Feier passt." },
+    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir.",
+    sekunden: 15
   },
 
   // Beispiel Plakat – Datei in "medien" legen, dann aktiv: false löschen
