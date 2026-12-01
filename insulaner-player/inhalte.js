@@ -51,6 +51,18 @@ var INHALTE = [
     text: "Frag gern nach unseren Specials."
   },
 
+  // Feierabend-Aktion Mo–Fr 16–18 Uhr – läuft dauerhaft (kein "bis")
+  {
+    typ: "karte",
+    label: "Mo – Fr · 16:00 – 18:00 Uhr",
+    titel: "Feierabend im Wohnzimmer",
+    text: "Jacke aus, Füße hoch – dein Feierabend fängt hier an.",
+    gerichte: [
+      { name: "Bier + Frikadelle", beschreibung: "Kölsch oder Bitburger 0,3 l · hausgemachte Frikadelle mit Senf", preis: "6,50 €" },
+      { name: "Wein + Chips", beschreibung: "Glas Wein 0,2 l – weiß, rot oder rosé · Kartoffelchips mit drei Dips", preis: "11,90 €" }
+    ]
+  },
+
   // Winteraktion
   {
     typ: "karte",
