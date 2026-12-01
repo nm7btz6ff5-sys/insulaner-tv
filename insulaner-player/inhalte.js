@@ -34,11 +34,45 @@
   Wichtig: Jede Folie endet mit einem Komma, Texte stehen in "Anführungszeichen".
 */
 
-// Wie lange jede Folie stehen bleibt (in Sekunden). 600 = 10 Minuten.
+// Wie lange jede Folie stehen bleibt (in Sekunden). 300 = 5 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
-var STANDARD_SEKUNDEN = 600;
+var STANDARD_SEKUNDEN = 300;
 
 var INHALTE = [
+
+  {
+    typ: "aktion",
+    label: "Schön, dass du da bist",
+    titel: "Willkommen",
+    datum: "Mach es dir gemütlich.",
+    text: "Frag gern nach unseren Specials."
+  },
+
+  // Winteraktion
+  {
+    typ: "karte",
+    label: "Nur im Winter",
+    titel: "Winteraktion",
+    text: "Warm werden im Wohnzimmer.",
+    gerichte: [
+      { name: "Grünkohleintopf", beschreibung: "Mit knusprigem Ciabatta", preis: "9,90 €" },
+      { name: "Glühwein rot", beschreibung: "", preis: "3,90 €" },
+      { name: "TH König Zwickel", beschreibung: "Frisch vom Fass · 0,3 l", preis: "3,80 €" }
+    ],
+    bis: "2027-02-28"
+  },
+
+  // Feiern & Veranstaltungen – läuft dauerhaft (kein "bis")
+  // Tipp: bei kontakt deine Telefonnummer oder Mail ergänzen, z. B. "Anfragen: 0241 123456 · feiern@insulaner.de"
+  {
+    typ: "angebot",
+    label: "Jetzt buchbar",
+    titel: "Feiern im Insulaner",
+    text: "Dein Anlass, unser Wohnzimmer. Wir kümmern uns um Essen, Getränke und alles drumherum.",
+    punkte: ["Firmenfeiern", "Geburtstage", "Hochzeiten", "Geschlossene Gesellschaften", "Veranstaltungen"],
+    box: { titel: "Ganz oder teilweise", text: "Buch den ganzen Insulaner oder einen Teil davon – ganz wie es zu deiner Feier passt." },
+    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir."
+  },
 
   {
     typ: "aktion",
@@ -58,24 +92,6 @@ var INHALTE = [
     bis: "2026-12-31"
   },
 
-  // Feiern & Veranstaltungen – läuft dauerhaft (kein "bis")
-  // Tipp: bei kontakt deine Telefonnummer oder Mail ergänzen, z. B. "Anfragen: 0241 123456 · feiern@insulaner.de"
-  {
-    typ: "angebot",
-    label: "Jetzt buchbar",
-    titel: "Feiern im Insulaner",
-    text: "Dein Anlass, unser Wohnzimmer. Wir kümmern uns um Essen, Getränke und alles drumherum.",
-    punkte: ["Firmenfeiern", "Geburtstage", "Hochzeiten", "Geschlossene Gesellschaften", "Veranstaltungen"],
-    box: { titel: "Ganz oder teilweise", text: "Buch den ganzen Insulaner oder einen Teil davon – ganz wie es zu deiner Feier passt." },
-    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir."
-  },
-
-  // Beispiel Plakat – Datei in "medien" legen, dann aktiv: false löschen
-  { typ: "bild", datei: "medien/weihnachtsbrunch.jpg", aktiv: false },
-
-  // Beispiel Video
-  { typ: "video", datei: "medien/silvester.mp4", aktiv: false },
-
   // Öffnungszeiten an den Feiertagen
   {
     typ: "karte",
@@ -92,20 +108,6 @@ var INHALTE = [
     bis: "2027-01-01"
   },
 
-  // Winteraktion
-  {
-    typ: "karte",
-    label: "Nur im Winter",
-    titel: "Winteraktion",
-    text: "Warm werden im Wohnzimmer.",
-    gerichte: [
-      { name: "Grünkohleintopf", beschreibung: "Mit knusprigem Ciabatta", preis: "9,90 €" },
-      { name: "Glühwein rot", beschreibung: "", preis: "3,90 €" },
-      { name: "TH König Zwickel", beschreibung: "Frisch vom Fass · 0,3 l", preis: "3,80 €" }
-    ],
-    bis: "2027-02-28"
-  },
-
   // Mittagstisch – jede Woche Gerichte, Zeitraum und "bis" anpassen
   {
     typ: "mittagstisch",
@@ -120,12 +122,10 @@ var INHALTE = [
     bis: "2026-12-04"
   },
 
-  {
-    typ: "aktion",
-    label: "Schön, dass du da bist",
-    titel: "Willkommen",
-    datum: "Mach es dir gemütlich.",
-    text: "Frag gern nach unseren Specials."
-  }
+  // Beispiel Plakat – Datei in "medien" legen, dann aktiv: false löschen
+  { typ: "bild", datei: "medien/weihnachtsbrunch.jpg", aktiv: false },
+
+  // Beispiel Video
+  { typ: "video", datei: "medien/silvester.mp4", aktiv: false }
 
 ];
