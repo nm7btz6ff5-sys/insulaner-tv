@@ -72,6 +72,9 @@
   .gericht .kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
   .gericht .name { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
   .gericht .preis { font-size: 2.6rem; font-weight: 700; color: var(--red-text); white-space: nowrap; }
+  .eng .gericht { padding: 1.5rem 0; }
+  .eng .gericht .name, .eng .gericht .preis { font-size: 2.3rem; }
+  .eng .gericht .beschr { font-size: 1.45rem; margin-top: .3rem; }
   .gericht .beschr { font-size: 1.6rem; color: var(--ink-muted); margin-top: .5rem; line-height: 1.35; }
 
   /* Angebot (z. B. Feiern & Veranstaltungen) */
@@ -189,7 +192,7 @@
         (f.zeitraum ? '<div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' : '') +
         ((f.zeiten || istMittag) ? '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' : '') +
         (f.text ? '<p class="zeiten">' + esc(f.text) + '</p>' : '') + s + '</div>' +
-        '<div class="rechts">' + g + '</div>';
+        '<div class="rechts' + ((f.gerichte || []).length > 4 ? ' eng' : '') + '">' + g + '</div>';
     } else if (f.typ === 'angebot') {
       el.className += ' angebot';
       var pk = '';

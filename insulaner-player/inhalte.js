@@ -76,6 +76,22 @@ var INHALTE = [
   // Beispiel Video
   { typ: "video", datei: "medien/silvester.mp4", aktiv: false },
 
+  // Öffnungszeiten an den Feiertagen
+  {
+    typ: "karte",
+    label: "Öffnungszeiten",
+    titel: "Feiertage",
+    text: "Wir wünschen dir schöne Feiertage!",
+    gerichte: [
+      { name: "Heiligabend", beschreibung: "Do, 24.12.", preis: "Geschlossen" },
+      { name: "1. Weihnachtstag", beschreibung: "Fr, 25.12.", preis: "Geschlossen" },
+      { name: "2. Weihnachtstag", beschreibung: "Sa, 26.12.", preis: "ab 10:00 Uhr" },
+      { name: "Silvester", beschreibung: "Do, 31.12.", preis: "ab 16:00 Uhr" },
+      { name: "Neujahr", beschreibung: "Fr, 01.01.", preis: "Geschlossen" }
+    ],
+    bis: "2027-01-01"
+  },
+
   // Winteraktion
   {
     typ: "karte",
