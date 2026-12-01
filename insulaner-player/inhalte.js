@@ -8,20 +8,20 @@
   Folientypen:
 
   1) Eigenes Bild (z. B. dein Plakat) – Datei in den Ordner "medien" legen:
-     { typ: "bild", datei: "medien/weihnachtsbrunch.jpg", sekunden: 12 },
+     { typ: "bild", datei: "medien/weihnachtsbrunch.jpg" },
 
   2) Video (MP4, am besten 1080p) – läuft einmal komplett, ohne Ton:
      { typ: "video", datei: "medien/silvester.mp4" },
 
   3) Aktion – Textfolie im Insulaner-Design, ohne Grafikprogramm:
-     { typ: "aktion", label: "...", titel: "...", datum: "...", text: "...", sekunden: 12 },
+     { typ: "aktion", label: "...", titel: "...", datum: "...", text: "..." },
 
   4) Mittagstisch – drei Gerichte plus Tagessuppe:
-     { typ: "mittagstisch", zeitraum: "...", gerichte: [...], suppe: {...}, sekunden: 15 },
+     { typ: "mittagstisch", zeitraum: "...", gerichte: [...], suppe: {...} },
 
   5) Angebot – Überschrift links, Stichpunkte rechts, rote Box darunter:
      { typ: "angebot", label: "...", titel: "...", text: "...", punkte: ["...", "..."],
-       box: { titel: "...", text: "..." }, kontakt: "...", sekunden: 15 },
+       box: { titel: "...", text: "..." }, kontakt: "..." },
 
   Optional bei jeder Folie:
      von: "2026-12-01"   -> erst ab diesem Tag zeigen
@@ -31,6 +31,10 @@
   Wichtig: Jede Folie endet mit einem Komma, Texte stehen in "Anführungszeichen".
 */
 
+// Wie lange jede Folie stehen bleibt (in Sekunden). 600 = 10 Minuten.
+// Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
+var STANDARD_SEKUNDEN = 600;
+
 var INHALTE = [
 
   {
@@ -39,8 +43,7 @@ var INHALTE = [
     titel: "Weihnachtsbrunch",
     datum: "Sa, 26.12. · 10:00 – 13:00 Uhr",
     text: "Ausschlafen, rüberkommen, zusammen frühstücken.",
-    bis: "2026-12-26",
-    sekunden: 12
+    bis: "2026-12-26"
   },
 
   {
@@ -49,8 +52,7 @@ var INHALTE = [
     titel: "Silvestermenü",
     datum: "Do, 31.12. · ab 17:00 Uhr",
     text: "Vier Gänge, auf Wunsch mit passender Getränkebegleitung.",
-    bis: "2026-12-31",
-    sekunden: 12
+    bis: "2026-12-31"
   },
 
   // Feiern & Veranstaltungen – läuft dauerhaft (kein "bis")
@@ -62,12 +64,11 @@ var INHALTE = [
     text: "Dein Anlass, unser Wohnzimmer. Wir kümmern uns um Essen, Getränke und alles drumherum.",
     punkte: ["Firmenfeiern", "Geburtstage", "Hochzeiten", "Geschlossene Gesellschaften", "Veranstaltungen"],
     box: { titel: "Ganz oder teilweise", text: "Buch den ganzen Insulaner oder einen Teil davon – ganz wie es zu deiner Feier passt." },
-    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir.",
-    sekunden: 15
+    kontakt: "Sprich uns einfach an – wir planen deine Feier mit dir."
   },
 
   // Beispiel Plakat – Datei in "medien" legen, dann aktiv: false löschen
-  { typ: "bild", datei: "medien/weihnachtsbrunch.jpg", sekunden: 12, aktiv: false },
+  { typ: "bild", datei: "medien/weihnachtsbrunch.jpg", aktiv: false },
 
   // Beispiel Video
   { typ: "video", datei: "medien/silvester.mp4", aktiv: false },
@@ -83,7 +84,6 @@ var INHALTE = [
       { name: "Gericht 3", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" }
     ],
     suppe: { name: "Tagessuppe", beschreibung: "Wechselt täglich", preis: "5,50 €" },
-    sekunden: 15,
     aktiv: false
   },
 
@@ -92,8 +92,7 @@ var INHALTE = [
     label: "Schön, dass du da bist",
     titel: "Willkommen",
     datum: "Mach es dir gemütlich.",
-    text: "Frag gern nach unseren Specials.",
-    sekunden: 8
+    text: "Frag gern nach unseren Specials."
   }
 
 ];

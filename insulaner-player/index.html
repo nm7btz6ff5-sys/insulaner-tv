@@ -16,11 +16,12 @@
   }
   :root {
     --brand-red: #B3071B;
-    --ink: #111111;
-    --ink-muted: #4A4A4A;
-    --surface: #FFFFFF;
-    --surface-warm: #F7F2EC;
-    --hairline: #BDBDBD;
+    --red-text: #E23A4C;   /* helleres Rot für Schrift auf Schwarz */
+    --ink: #FFFFFF;
+    --ink-muted: #B8B8B8;
+    --surface: #111111;
+    --surface-warm: #000000;
+    --hairline: #3A3A3A;
     --on-red: #FFFFFF;
     --display: "Mighty Ditey NF", "Poiret One", sans-serif;
     --sans: "Josefin Sans", system-ui, sans-serif;
@@ -70,7 +71,7 @@
   .gericht:last-child { border-bottom: 1px solid var(--hairline); }
   .gericht .kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
   .gericht .name { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
-  .gericht .preis { font-size: 2.6rem; font-weight: 700; color: var(--brand-red); white-space: nowrap; }
+  .gericht .preis { font-size: 2.6rem; font-weight: 700; color: var(--red-text); white-space: nowrap; }
   .gericht .beschr { font-size: 1.6rem; color: var(--ink-muted); margin-top: .5rem; line-height: 1.35; }
 
   /* Angebot (z. B. Feiern & Veranstaltungen) */
@@ -84,13 +85,13 @@
   .angebot .rechts { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .punkt { font-size: 2.5rem; font-weight: 700; padding: 1.35rem 0 1.05rem; border-top: 1px solid var(--hairline);
            display: flex; align-items: center; gap: 1.4rem; }
-  .punkt:before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--brand-red); flex: none; margin-top: -.25rem; }
+  .punkt:before { content: ""; width: .7rem; height: .7rem; border-radius: 50%; background: var(--red-text); flex: none; margin-top: -.25rem; }
   .angebot .box { background: var(--brand-red); color: var(--on-red); border-radius: 1.6rem; padding: 2.1rem 2.4rem 1.9rem; margin-top: 2.4rem; }
   .angebot .box .name { font-family: var(--display); font-size: 4.6rem; line-height: 1; }
   .angebot .box .unter { font-size: 1.6rem; margin-top: .9rem; line-height: 1.35; }
 
   /* Hinweise */
-  #hinweis { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); background: var(--ink); color: #fff;
+  #hinweis { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); background: #fff; color: #111;
              font: 600 18px/1.4 var(--sans); padding: 12px 22px 9px; border-radius: 999px; opacity: 0;
              transition: opacity 400ms; z-index: 9; white-space: nowrap; }
   #hinweis.an { opacity: .92; }
@@ -181,7 +182,7 @@
       var s = f.suppe ? '<div class="suppe"><div class="lbl">Tagessuppe</div><div class="name">' + esc(f.suppe.name) +
              '</div><div class="unter"><span>' + esc(f.suppe.beschreibung || '') + '</span><b>' + esc(f.suppe.preis || '') +
              '</b></div></div>' : '';
-      el.innerHTML = '<div class="links"><img class="logo" src="logo.png" alt="Insulaner">' +
+      el.innerHTML = '<div class="links"><img class="logo" src="logo-hell.png" alt="Insulaner">' +
         '<h1>Mittagstisch</h1><div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' +
         '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' + s + '</div>' +
         '<div class="rechts">' + g + '</div>';
@@ -191,7 +192,7 @@
       for (var j = 0; j < (f.punkte || []).length; j++) pk += '<div class="punkt">' + esc(f.punkte[j]) + '</div>';
       var bx = f.box ? '<div class="box"><div class="name">' + esc(f.box.titel) + '</div>' +
                (f.box.text ? '<div class="unter">' + esc(f.box.text) + '</div>' : '') + '</div>' : '';
-      el.innerHTML = '<div class="links"><img class="logo" src="logo.png" alt="Insulaner">' +
+      el.innerHTML = '<div class="links"><img class="logo" src="logo-hell.png" alt="Insulaner">' +
         (f.label ? '<span class="pille">' + esc(f.label) + '</span>' : '') +
         '<h1>' + esc(f.titel) + '</h1>' +
         (f.text ? '<p class="text">' + esc(f.text) + '</p>' : '') +
@@ -199,7 +200,7 @@
         '<div class="rechts">' + pk + bx + '</div>';
     } else {
       el.className += ' aktion';
-      el.innerHTML = '<img class="logo" src="logo.png" alt="Insulaner">' +
+      el.innerHTML = '<img class="logo" src="logo-hell.png" alt="Insulaner">' +
         (f.label ? '<span class="pille">' + esc(f.label) + '</span>' : '') +
         '<h1>' + esc(f.titel) + '</h1>' +
         (f.datum ? '<p class="datum">' + esc(f.datum) + '</p>' : '') +
@@ -212,7 +213,7 @@
   function leer() {
     var el = document.createElement('div');
     el.className = 'folie leer an';
-    el.innerHTML = '<img class="logo" src="logo.png" alt="Insulaner"><p>Gerade sind keine Folien aktiv.</p>';
+    el.innerHTML = '<img class="logo" src="logo-hell.png" alt="Insulaner"><p>Gerade sind keine Folien aktiv.</p>';
     buehne.innerHTML = '';
     buehne.appendChild(el);
     aktuell = el;
@@ -231,7 +232,7 @@
     var alt = aktuell;
     buehne.appendChild(el);
     aktuell = el;
-    var dauer = (f.sekunden || 10) * 1000;
+    var dauer = (f.sekunden || window.STANDARD_SEKUNDEN || 600) * 1000;
 
     function einblenden() {
       // zwei Frames warten, damit die Überblendung greift
