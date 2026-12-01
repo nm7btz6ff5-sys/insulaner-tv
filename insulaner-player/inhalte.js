@@ -73,18 +73,18 @@ var INHALTE = [
   // Beispiel Video
   { typ: "video", datei: "medien/silvester.mp4", aktiv: false },
 
-  // Beispiel Mittagstisch – Gerichte eintragen, dann aktiv: false löschen
+  // Mittagstisch – jede Woche Gerichte, Zeitraum und "bis" anpassen
   {
     typ: "mittagstisch",
-    zeitraum: "07.12. – 11.12.",
+    zeitraum: "30.11. – 04.12.",
     zeiten: "Mo – Fr · 12:00 – 15:00 Uhr",
     gerichte: [
-      { name: "Gericht 1", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" },
-      { name: "Gericht 2", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" },
-      { name: "Gericht 3", beschreibung: "Kurze Beschreibung mit Beilagen", preis: "9,90 €" }
+      { name: "Spaghetti Carbonara", beschreibung: "", preis: "9,90 €" },
+      { name: "Grilled Veggie Baguette", beschreibung: "", preis: "8,90 €" },
+      { name: "Mittagsschnitzel", beschreibung: "Mit Pommes, Salat und Sauce Hollandaise", preis: "10,90 €" }
     ],
     suppe: { name: "Möhrencremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
-    aktiv: false
+    bis: "2026-12-04"
   },
 
   {
