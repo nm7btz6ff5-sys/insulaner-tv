@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insulaner Player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: "Mighty Ditey NF";
+    src: url("fonts/MightyDiteyNF-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-display: block;
+  }
+  :root {
+    --brand-red: #B3071B;
+    --ink: #111111;
+    --ink-muted: #4A4A4A;
+    --surface: #FFFFFF;
+    --surface-warm: #F7F2EC;
+    --hairline: #BDBDBD;
+    --on-red: #FFFFFF;
+    --display: "Mighty Ditey NF", "Poiret One", sans-serif;
+    --sans: "Josefin Sans", system-ui, sans-serif;
+  }
+  /* Grundmaß: 1rem = 1/100 der Bühnenbreite (bei 1920 px = 19,2 px) */
+  html, body { margin: 0; height: 100%; background: var(--surface); overflow: hidden; }
+  body { font-family: var(--sans); color: var(--ink); cursor: none; -webkit-font-smoothing: antialiased; }
+
+  #buehne { position: absolute; left: 50%; top: 50%; overflow: hidden; background: var(--surface); }
+  .folie { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0;
+           transition: opacity 900ms ease; box-sizing: border-box; }
+  .folie.an { opacity: 1; }
+
+  /* Bild & Video */
+  .medium { background: var(--surface-warm); }
+  .medium img, .medium video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* Aktion */
+  .aktion { display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 4rem 6rem 5rem; }
+  .aktion .logo { width: 15rem; position: absolute; top: 3.2rem; left: 50%; margin-left: -7.5rem; }
+  .pille { display: inline-block; background: var(--brand-red); color: var(--on-red); font-weight: 700;
+           text-transform: uppercase; letter-spacing: .14em; font-size: 1.5rem; line-height: 1;
+           padding: .95rem 2rem .7rem; border-radius: 999px; }
+  .aktion h1 { font-family: var(--display); font-weight: 400; font-size: 11.5rem; line-height: 1;
+               margin: 2.2rem 0 1.4rem; letter-spacing: .01em; }
+  .aktion .datum { font-size: 2.6rem; font-weight: 600; margin: 0; }
+  .aktion .text { font-size: 2rem; color: var(--ink-muted); margin: 1.4rem 0 0; max-width: 60rem; line-height: 1.35; }
+  .fuss { position: absolute; bottom: 2.6rem; left: 0; right: 0; text-align: center; font-size: 1.15rem;
+          letter-spacing: .2em; text-transform: uppercase; color: var(--ink-muted); font-weight: 600; }
+
+  /* Mittagstisch */
+  .mittag { display: flex; padding: 4.5rem 5.5rem; gap: 5rem; background: var(--surface); }
+  .mittag .links { width: 36%; display: flex; flex-direction: column; }
+  .mittag .logo { width: 14rem; margin-bottom: auto; }
+  .mittag h1 { font-family: var(--display); font-weight: 400; font-size: 8.4rem; line-height: 1; margin: 2rem 0 3.2rem; }
+  .mittag .zeile { display: flex; align-items: center; gap: 1.3rem; flex-wrap: wrap; }
+  .mittag .zeitraum { font-size: 1.9rem; font-weight: 600; }
+  .mittag .zeiten { color: var(--ink-muted); font-size: 1.55rem; margin: 1rem 0 0; }
+  .suppe { background: var(--brand-red); color: var(--on-red); border-radius: 1.6rem; padding: 2rem 2.3rem 1.8rem; margin-top: 2.6rem; }
+  .suppe .lbl { font-size: 1.2rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .suppe .name { font-family: var(--display); font-size: 4.2rem; line-height: 1; margin: .8rem 0 .5rem; }
+  .suppe .unter { font-size: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; }
+  .suppe .unter b { font-weight: 700; }
+  .mittag .rechts { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .gericht { padding: 2.4rem 0; border-top: 1px solid var(--hairline); }
+  .gericht:last-child { border-bottom: 1px solid var(--hairline); }
+  .gericht .kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; }
+  .gericht .name { font-size: 2.6rem; font-weight: 700; line-height: 1.1; }
+  .gericht .preis { font-size: 2.6rem; font-weight: 700; color: var(--brand-red); white-space: nowrap; }
+  .gericht .beschr { font-size: 1.6rem; color: var(--ink-muted); margin-top: .5rem; line-height: 1.35; }
+
+  /* Hinweise */
+  #hinweis { position: fixed; left: 50%; top: 24px; transform: translateX(-50%); background: var(--ink); color: #fff;
+             font: 600 18px/1.4 var(--sans); padding: 12px 22px 9px; border-radius: 999px; opacity: 0;
+             transition: opacity 400ms; z-index: 9; white-space: nowrap; }
+  #hinweis.an { opacity: .92; }
+  .leer { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+  .leer .logo { width: 30rem; }
+  .leer p { font-size: 1.8rem; color: var(--ink-muted); margin-top: 3rem; }
+</style>
+</head>
+<body>
+<div id="buehne"></div>
+<div id="hinweis"></div>
+
+<script src="inhalte.js"></script>
+<script>
+/* Insulaner Web-Player – bewusst einfaches JavaScript, damit es auch im TV-Browser (VIDAA) läuft. */
+(function () {
+  var BREITE = 1920, HOEHE = 1080;          // Bühne immer 16:9
+  var NEU_LADEN_MIN = 10;                     // so oft wird inhalte.js neu geholt
+  var buehne = document.getElementById('buehne');
+  var hinweis = document.getElementById('hinweis');
+  var folien = [], index = -1, timer = null, aktuell = null, hinweisTimer = null;
+
+  // ---------- Bühne an Bildschirm anpassen ----------
+  function skalieren() {
+    var w = window.innerWidth, h = window.innerHeight;
+    var bw = Math.min(w, h * BREITE / HOEHE), bh = bw * HOEHE / BREITE;
+    buehne.style.width = bw + 'px';
+    buehne.style.height = bh + 'px';
+    buehne.style.marginLeft = (-bw / 2) + 'px';
+    buehne.style.marginTop = (-bh / 2) + 'px';
+    document.documentElement.style.fontSize = (bw / 100) + 'px';
+  }
+  window.addEventListener('resize', skalieren);
+  skalieren();
+
+  // ---------- Hilfen ----------
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function heute() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
+  }
+  function zeigeHinweis(t, ms) {
+    hinweis.textContent = t;
+    hinweis.className = 'an';
+    clearTimeout(hinweisTimer);
+    hinweisTimer = setTimeout(function () { hinweis.className = ''; }, ms || 4000);
+  }
+  function gueltig(f) {
+    if (!f || f.aktiv === false) return false;
+    var h = heute();
+    if (f.von && h < f.von) return false;
+    if (f.bis && h > f.bis) return false;
+    return true;
+  }
+  function aktiveFolien() {
+    var liste = (window.INHALTE || []), out = [];
+    for (var i = 0; i < liste.length; i++) if (gueltig(liste[i])) out.push(liste[i]);
+    return out;
+  }
+
+  // ---------- Folien bauen ----------
+  function baue(f) {
+    var el = document.createElement('div');
+    el.className = 'folie';
+    if (f.typ === 'bild') {
+      el.className += ' medium';
+      el.innerHTML = '<img alt="" src="' + esc(f.datei) + '">';
+    } else if (f.typ === 'video') {
+      el.className += ' medium';
+      var v = document.createElement('video');
+      v.src = f.datei; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.preload = 'auto';
+      el.appendChild(v);
+    } else if (f.typ === 'mittagstisch') {
+      el.className += ' mittag';
+      var g = '';
+      for (var i = 0; i < (f.gerichte || []).length; i++) {
+        var x = f.gerichte[i];
+        g += '<div class="gericht"><div class="kopf"><span class="name">' + esc(x.name) +
+             '</span><span class="preis">' + esc(x.preis) + '</span></div>' +
+             (x.beschreibung ? '<div class="beschr">' + esc(x.beschreibung) + '</div>' : '') + '</div>';
+      }
+      var s = f.suppe ? '<div class="suppe"><div class="lbl">Tagessuppe</div><div class="name">' + esc(f.suppe.name) +
+             '</div><div class="unter"><span>' + esc(f.suppe.beschreibung || '') + '</span><b>' + esc(f.suppe.preis || '') +
+             '</b></div></div>' : '';
+      el.innerHTML = '<div class="links"><img class="logo" src="logo.png" alt="Insulaner">' +
+        '<h1>Mittagstisch</h1><div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' +
+        '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' + s + '</div>' +
+        '<div class="rechts">' + g + '</div>';
+    } else {
+      el.className += ' aktion';
+      el.innerHTML = '<img class="logo" src="logo.png" alt="Insulaner">' +
+        (f.label ? '<span class="pille">' + esc(f.label) + '</span>' : '') +
+        '<h1>' + esc(f.titel) + '</h1>' +
+        (f.datum ? '<p class="datum">' + esc(f.datum) + '</p>' : '') +
+        (f.text ? '<p class="text">' + esc(f.text) + '</p>' : '') +
+        '<div class="fuss">Insulaner · Das Wohnzimmer im Frankenberger Viertel</div>';
+    }
+    return el;
+  }
+
+  function leer() {
+    var el = document.createElement('div');
+    el.className = 'folie leer an';
+    el.innerHTML = '<img class="logo" src="logo.png" alt="Insulaner"><p>Gerade sind keine Folien aktiv.</p>';
+    buehne.innerHTML = '';
+    buehne.appendChild(el);
+    aktuell = el;
+    clearTimeout(timer);
+    timer = setTimeout(weiter, 30000);
+  }
+
+  // ---------- Ablauf ----------
+  function weiter(schritt) {
+    clearTimeout(timer);
+    folien = aktiveFolien();
+    if (!folien.length) return leer();
+    index = (index + (schritt || 1) + folien.length) % folien.length;
+    var f = folien[index];
+    var el = baue(f);
+    var alt = aktuell;
+    buehne.appendChild(el);
+    aktuell = el;
+    var dauer = (f.sekunden || 10) * 1000;
+
+    function einblenden() {
+      // zwei Frames warten, damit die Überblendung greift
+      setTimeout(function () { el.className += ' an'; }, 30);
+      if (alt) setTimeout(function () {
+        var v = alt.getElementsByTagName('video')[0];
+        if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (e) {} }
+        if (alt.parentNode) alt.parentNode.removeChild(alt);
+      }, 1000);
+    }
+
+    if (f.typ === 'video') {
+      var v = el.getElementsByTagName('video')[0];
+      var gestartet = false;
+      v.onended = function () { weiter(); };
+      v.onerror = function () { zeigeHinweis('Video nicht gefunden: ' + f.datei); weiter(); };
+      var p = v.play();
+      if (p && p.then) p.then(function () { gestartet = true; }, function () {});
+      einblenden();
+      // Notbremse: falls das Video hängt, nach max. 10 Minuten weiter
+      timer = setTimeout(function () { weiter(); }, 600000);
+    } else if (f.typ === 'bild') {
+      var img = el.getElementsByTagName('img')[0];
+      img.onerror = function () { zeigeHinweis('Bild nicht gefunden: ' + f.datei); weiter(); };
+      einblenden();
+      timer = setTimeout(function () { weiter(); }, dauer);
+    } else {
+      einblenden();
+      timer = setTimeout(function () { weiter(); }, dauer);
+    }
+  }
+
+  // ---------- inhalte.js regelmäßig neu laden ----------
+  function inhalteNeuLaden() {
+    var s = document.createElement('script');
+    s.src = 'inhalte.js?t=' + Date.now();
+    s.onload = function () { s.parentNode && s.parentNode.removeChild(s); };
+    s.onerror = function () { s.parentNode && s.parentNode.removeChild(s); }; // offline: alte Inhalte bleiben
+    document.body.appendChild(s);
+  }
+  setInterval(inhalteNeuLaden, NEU_LADEN_MIN * 60000);
+
+  // Einmal am Tag um 5 Uhr komplett neu laden (hält den TV-Browser frisch)
+  setInterval(function () {
+    var d = new Date();
+    if (d.getHours() === 5 && d.getMinutes() === 0 && navigator.onLine !== false) location.reload();
+  }, 60000);
+
+  // ---------- Fernbedienung ----------
+  function vollbild() {
+    var d = document.documentElement;
+    var f = d.requestFullscreen || d.webkitRequestFullscreen || d.mozRequestFullScreen;
+    if (f) { try { f.call(d); } catch (e) {} }
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.keyCode;
+    if (k === 39) { weiter(1); zeigeHinweis('Nächste Folie', 1500); }
+    else if (k === 37) { weiter(-1); zeigeHinweis('Vorherige Folie', 1500); }
+    else if (k === 13) { vollbild(); }
+  });
+  document.addEventListener('click', vollbild);
+
+  // ---------- Start ----------
+  function start() { weiter(); zeigeHinweis('OK = Vollbild  ·  ◀ ▶ = Folie wechseln', 6000); }
+  if (document.fonts && document.fonts.load) {
+    var fertig = false;
+    var los = function () { if (!fertig) { fertig = true; start(); } };
+    document.fonts.load('40px "Mighty Ditey NF"').then(los, los);
+    setTimeout(los, 3000);
+  } else { start(); }
+})();
+</script>
+</body>
+</html>

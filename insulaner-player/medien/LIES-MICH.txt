@@ -1,0 +1,4 @@
+Hier kommen deine Bilder (JPG/PNG) und Videos (MP4) rein.
+Tipps: Bilder am besten 1920 x 1080 (Querformat). Hochformat-Plakate gehen auch,
+sie werden dann mittig mit hellem Rand gezeigt. Videos als MP4 (H.264), 1080p.
+Dateinamen ohne Leerzeichen und Umlaute, z. B. weihnachtsbrunch.jpg
