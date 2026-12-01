@@ -170,7 +170,8 @@
       v.src = f.datei; v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
       v.preload = 'auto';
       el.appendChild(v);
-    } else if (f.typ === 'mittagstisch') {
+    } else if (f.typ === 'mittagstisch' || f.typ === 'karte') {
+      var istMittag = f.typ === 'mittagstisch';
       el.className += ' mittag';
       var g = '';
       for (var i = 0; i < (f.gerichte || []).length; i++) {
@@ -183,8 +184,11 @@
              '</div><div class="unter"><span>' + esc(f.suppe.beschreibung || '') + '</span><b>' + esc(f.suppe.preis || '') +
              '</b></div></div>' : '';
       el.innerHTML = '<div class="links"><img class="logo" src="logo-hell.png" alt="Insulaner">' +
-        '<h1>Mittagstisch</h1><div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' +
-        '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' + s + '</div>' +
+        (f.label ? '<span class="pille" style="align-self:flex-start;margin-top:3rem">' + esc(f.label) + '</span>' : '') +
+        '<h1>' + esc(f.titel || 'Mittagstisch') + '</h1>' +
+        (f.zeitraum ? '<div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' : '') +
+        ((f.zeiten || istMittag) ? '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' : '') +
+        (f.text ? '<p class="zeiten">' + esc(f.text) + '</p>' : '') + s + '</div>' +
         '<div class="rechts">' + g + '</div>';
     } else if (f.typ === 'angebot') {
       el.className += ' angebot';

@@ -23,6 +23,9 @@
      { typ: "angebot", label: "...", titel: "...", text: "...", punkte: ["...", "..."],
        box: { titel: "...", text: "..." }, kontakt: "..." },
 
+  6) Karte – wie Mittagstisch, aber mit eigener Überschrift (z. B. Winteraktion):
+     { typ: "karte", label: "...", titel: "...", text: "...", gerichte: [...] },
+
   Optional bei jeder Folie:
      von: "2026-12-01"   -> erst ab diesem Tag zeigen
      bis: "2026-12-26"   -> nach diesem Tag automatisch ausblenden
@@ -72,6 +75,19 @@ var INHALTE = [
 
   // Beispiel Video
   { typ: "video", datei: "medien/silvester.mp4", aktiv: false },
+
+  // Winteraktion
+  {
+    typ: "karte",
+    label: "Nur im Winter",
+    titel: "Winteraktion",
+    text: "Warm werden im Wohnzimmer.",
+    gerichte: [
+      { name: "Grünkohleintopf", beschreibung: "Mit knusprigem Ciabatta", preis: "9,90 €" },
+      { name: "Glühwein rot", beschreibung: "", preis: "3,90 €" },
+      { name: "TH König Zwickel", beschreibung: "Frisch vom Fass · 0,3 l", preis: "3,80 €" }
+    ]
+  },
 
   // Mittagstisch – jede Woche Gerichte, Zeitraum und "bis" anpassen
   {
