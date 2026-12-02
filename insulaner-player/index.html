@@ -135,6 +135,7 @@
   var buehne = document.getElementById('buehne');
   var hinweis = document.getElementById('hinweis');
   var folien = [], index = -1, timer = null, aktuell = null, hinweisTimer = null;
+  var START_VERSION = window.PLAYER_VERSION;
 
   // ---------- Bühne an Bildschirm anpassen ----------
   function skalieren() {
@@ -146,7 +147,7 @@
     buehne.style.marginTop = (-bh / 2) + 'px';
     document.documentElement.style.fontSize = (bw / 100) + 'px';
   }
-  window.addEventListener('resize', skalieren);
+  window.addEventListener('resize', function () { skalieren(); einpassen(aktuell); });
   skalieren();
 
   // ---------- Hilfen ----------
@@ -266,6 +267,18 @@
     timer = setTimeout(weiter, 30000);
   }
 
+  // zu lange Überschriften verkleinern, damit sie in ihre Spalte passen
+  function einpassen(el) {
+    if (!el) return;
+    var hs = el.getElementsByTagName('h1');
+    for (var hi = 0; hi < hs.length; hi++) {
+      var h = hs[hi], par = h.parentNode;
+      h.style.fontSize = '';
+      var fs = parseFloat(window.getComputedStyle(h).fontSize), n = 0;
+      while (h.scrollWidth > par.clientWidth && fs > 20 && n < 80) { fs = fs * 0.95; h.style.fontSize = fs + 'px'; n++; }
+    }
+  }
+
   // ---------- Ablauf ----------
   function weiter(schritt) {
     clearTimeout(timer);
@@ -277,12 +290,9 @@
     var alt = aktuell;
     buehne.appendChild(el);
     aktuell = el;
-    // zu lange Überschriften verkleinern, damit sie in ihre Spalte passen
-    var hs = el.getElementsByTagName('h1');
-    for (var hi = 0; hi < hs.length; hi++) {
-      var h = hs[hi], par = h.parentNode, fs = parseFloat(window.getComputedStyle(h).fontSize), n = 0;
-      while (h.scrollWidth > par.clientWidth && fs > 20 && n < 60) { fs = fs * 0.95; h.style.fontSize = fs + 'px'; n++; }
-    }
+    einpassen(el);
+    setTimeout(function () { einpassen(el); }, 400);
+    setTimeout(function () { einpassen(el); }, 1500);
     var dauer = (f.sekunden || window.STANDARD_SEKUNDEN || 600) * 1000;
 
     function einblenden() {
@@ -320,7 +330,11 @@
   function inhalteNeuLaden() {
     var s = document.createElement('script');
     s.src = 'inhalte.js?t=' + Date.now();
-    s.onload = function () { s.parentNode && s.parentNode.removeChild(s); };
+    s.onload = function () {
+      s.parentNode && s.parentNode.removeChild(s);
+      // Player selbst wurde geändert -> Seite neu laden
+      if (window.PLAYER_VERSION && window.PLAYER_VERSION !== START_VERSION && navigator.onLine !== false) location.reload();
+    };
     s.onerror = function () { s.parentNode && s.parentNode.removeChild(s); }; // offline: alte Inhalte bleiben
     document.body.appendChild(s);
   }

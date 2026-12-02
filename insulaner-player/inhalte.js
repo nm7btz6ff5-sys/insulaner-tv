@@ -40,6 +40,9 @@
 
 // Wie lange jede Folie stehen bleibt (in Sekunden). 180 = 3 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
+// Technisch: wird bei Änderungen am Player erhöht, damit der Fernseher neu lädt
+var PLAYER_VERSION = "2026-12-02-1";
+
 var STANDARD_SEKUNDEN = 180;
 
 var INHALTE = [
