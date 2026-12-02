@@ -62,6 +62,10 @@
   .mittag .zeitraum { font-size: 1.9rem; font-weight: 600; }
   .mittag .zeiten { color: var(--ink-muted); font-size: 1.55rem; margin: 1rem 0 0; }
   .suppe { background: var(--brand-red); color: var(--on-red); border-radius: 1.6rem; padding: 2rem 2.3rem 1.8rem; margin-top: 2.6rem; }
+  .kastenrechts { margin-top: 2.4rem; }
+  .suppe.kastenrechts .name { font-family: var(--sans); font-weight: 700; font-size: 3.4rem; margin: .7rem 0 .4rem; }
+  .mittag h1 { white-space: nowrap; }
+  .mit-kasten .gericht { padding: 1.5rem 0; }
   .suppe .lbl { font-size: 1.2rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
   .suppe .name { font-family: var(--display); font-size: 4.2rem; line-height: 1; margin: .8rem 0 .5rem; }
   .suppe .unter { font-size: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; }
@@ -217,7 +221,11 @@
         (f.zeitraum ? '<div class="zeile"><span class="zeitraum">' + esc(f.zeitraum) + '</span></div>' : '') +
         ((f.zeiten || istMittag) ? '<p class="zeiten">' + esc(f.zeiten || 'Mo – Fr · 12:00 – 15:00 Uhr') + '</p>' : '') +
         (f.text ? '<p class="zeiten">' + esc(f.text) + '</p>' : '') + s + '</div>' +
-        '<div class="rechts' + ((f.gerichte || []).length > 4 ? ' eng' : '') + '">' + g + '</div>';
+        '<div class="rechts' + ((f.gerichte || []).length > 4 ? ' eng' : '') + (f.box ? ' mit-kasten' : '') + '">' + g +
+        (f.box ? '<div class="suppe kastenrechts">' + (f.box.label ? '<div class="lbl">' + esc(f.box.label) + '</div>' : '') +
+          '<div class="name">' + esc(f.box.name) + '</div>' +
+          ((f.box.text || f.box.preis) ? '<div class="unter"><span>' + esc(f.box.text || '') + '</span><b>' + esc(f.box.preis || '') + '</b></div>' : '') +
+          '</div>' : '') + '</div>';
     } else if (f.typ === 'qr') {
       el.className += ' qrfolie';
       el.innerHTML = '<img class="logo" src="logo-hell.png" alt="Insulaner">' +
@@ -269,6 +277,12 @@
     var alt = aktuell;
     buehne.appendChild(el);
     aktuell = el;
+    // zu lange Überschriften verkleinern, damit sie in ihre Spalte passen
+    var hs = el.getElementsByTagName('h1');
+    for (var hi = 0; hi < hs.length; hi++) {
+      var h = hs[hi], par = h.parentNode, fs = parseFloat(window.getComputedStyle(h).fontSize), n = 0;
+      while (h.scrollWidth > par.clientWidth && fs > 20 && n < 60) { fs = fs * 0.95; h.style.fontSize = fs + 'px'; n++; }
+    }
     var dauer = (f.sekunden || window.STANDARD_SEKUNDEN || 600) * 1000;
 
     function einblenden() {

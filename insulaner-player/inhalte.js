@@ -24,7 +24,8 @@
        box: { titel: "...", text: "..." }, kontakt: "..." },
 
   6) Karte – wie Mittagstisch, aber mit eigener Überschrift (z. B. Winteraktion):
-     { typ: "karte", label: "...", titel: "...", text: "...", gerichte: [...] },
+     { typ: "karte", label: "...", titel: "...", zeitraum: "...", text: "...", gerichte: [...],
+       box: { label: "...", name: "...", text: "..." } },   // zeitraum und box sind optional
 
   7) QR-Codes – große Codes zum Abscannen:
      { typ: "qr", label: "...", titel: "...", qr: [ { bild: "medien/qr-....svg", name: "...", adresse: "..." } ] },
@@ -93,21 +94,51 @@ var INHALTE = [
     ]
   },
 
+  // Weihnachtsbrunch 26.12.
   {
-    typ: "aktion",
+    typ: "karte",
     label: "2. Weihnachtstag",
     titel: "Weihnachtsbrunch",
-    datum: "Sa, 26.12. · 10:00 – 13:00 Uhr",
-    text: "Ausschlafen, rüberkommen, zusammen frühstücken.",
+    zeitraum: "Sa, 26.12. · 10:00 – 13:00 Uhr",
+    text: "Buffet mit feinen kalten & süßen Spezialitäten. Warm: Mini-Schnitzel mit Rahmchampignons, Rosmarin-Drillingen und Wintergemüse – auch vegetarisch. Inklusive Filterkaffee, Tee, Säfte, Wasser & Apfel-Zimt-Punsch.",
+    gerichte: [
+      { name: "Erwachsene", beschreibung: "ab 13 Jahre", preis: "34,90 €" },
+      { name: "Kinder 8–12 Jahre", beschreibung: "", preis: "19,90 €" },
+      { name: "Kinder 4–7 Jahre", beschreibung: "", preis: "12,90 €" },
+      { name: "Kinder bis 3 Jahre", beschreibung: "", preis: "kostenlos" }
+    ],
+    box: { label: "Jetzt Tisch reservieren", name: "0241 16025222", text: "oder über insulaner-aachen.com" },
     bis: "2026-12-26"
   },
 
+  // Silvestermenü 31.12. – Preise
   {
-    typ: "aktion",
-    label: "Silvester",
+    typ: "karte",
+    label: "Genussvoll ins neue Jahr",
     titel: "Silvestermenü",
-    datum: "Do, 31.12. · ab 17:00 Uhr",
-    text: "Vier Gänge, auf Wunsch mit passender Getränkebegleitung.",
+    zeitraum: "Do, 31.12. · ab 17:00 Uhr",
+    text: "4 Gänge, Hauptgang und Dessert nach Wahl. Inklusive 1 Glas Sekt oder alkoholfreie Alternative.",
+    gerichte: [
+      { name: "4-Gänge-Menü", beschreibung: "pro Person", preis: "64,90 €" },
+      { name: "Weinbegleitung", beschreibung: "passende Weine zu jedem Gang · p. P.", preis: "19,90 €" },
+      { name: "Alkoholfreie Begleitung", beschreibung: "kreative Drinks · p. P.", preis: "14,90 €" }
+    ],
+    box: { label: "Reservierung erforderlich", name: "0241 16025222", text: "oder über insulaner-aachen.com" },
+    bis: "2026-12-31"
+  },
+
+  // Silvestermenü 31.12. – die Gänge
+  {
+    typ: "karte",
+    label: "Silvester · 31.12.",
+    titel: "Das Menü",
+    text: "Vegane und vegetarische Gerichte sind markiert. Bitte sag uns vorab Bescheid bei Allergien.",
+    gerichte: [
+      { name: "Winterlicher Insulaner-Salat", beschreibung: "Vorspeise · geschmorte Champignons, Apfel, geröstete Nüsse, Balsamico-Feigen-Vinaigrette · vegan", preis: "" },
+      { name: "Kartoffel-Pastinaken-Cremesuppe", beschreibung: "Suppe · Kräuteröl, Lauchzwiebeln, Ciabatta-Croûtons · vegan", preis: "" },
+      { name: "Hauptgang nach Wahl", beschreibung: "Omas Rheinischer Sauerbraten · Gebratene Hähnchenbrust · Mediterranes Kartoffelgratin (vegetarisch) · Knuspriges veganes Schnitzel", preis: "" },
+      { name: "Dessert nach Wahl", beschreibung: "Kleiner Kaiserschmarrn mit Apfelkompott & Vanilleeis · Veganes Schokoladenmousse mit Sauerkirschragout", preis: "" }
+    ],
     bis: "2026-12-31"
   },
 
