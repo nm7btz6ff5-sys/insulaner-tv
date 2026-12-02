@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Insulaner Story</title>
+<style>
+  @font-face { font-family: "Mighty Ditey NF"; src: url("../insulaner-player/fonts/MightyDiteyNF-Regular.otf"); }
+  :root { --red:#B3071B; --ink:#111111; --muted:#4A4A4A; --surface:#FFFFFF; --hair:#BDBDBD;
+          --display:"Mighty Ditey NF","Poiret One",sans-serif; --sans:"Josefin Sans",Inter,system-ui,sans-serif; }
+  html,body { margin:0; background:var(--surface); }
+  #s { width:1080px; height:1920px; box-sizing:border-box; padding:220px 90px 300px; position:relative;
+       font-family:var(--sans); color:var(--ink); display:flex; flex-direction:column; overflow:hidden; background:var(--surface); }
+  .logo { width:400px; display:block; margin:0 auto 40px; }
+  .mitte { text-align:center; }
+  .pille { display:inline-block; background:var(--red); color:#fff; font-weight:700; text-transform:uppercase;
+           letter-spacing:.14em; font-size:28px; line-height:1; padding:18px 34px 14px; border-radius:999px; }
+  h1 { font-family:var(--display); font-weight:400; line-height:1; margin:0; white-space:nowrap; font-size:190px; }
+  .datum { font-size:40px; font-weight:600; margin:0; }
+  .text { font-size:32px; line-height:1.35; color:var(--muted); margin:0; }
+  .liste { margin-top:8px; }
+  .zeile { padding:18px 0; border-top:1px solid var(--hair); }
+  .zeile:last-child { border-bottom:1px solid var(--hair); }
+  .kopf { display:flex; justify-content:space-between; align-items:baseline; gap:24px; }
+  .name { font-size:46px; font-weight:700; line-height:1.1; }
+  .preis { font-size:46px; font-weight:700; color:var(--red); white-space:nowrap; }
+  .beschr { font-size:30px; color:var(--muted); margin-top:8px; line-height:1.3; }
+  .box { background:var(--red); color:#fff; border-radius:32px; padding:34px 44px 30px; }
+  .box .lbl { font-size:24px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+  .box .bn { font-family:var(--display); font-size:84px; line-height:1; margin:14px 0 10px; white-space:nowrap; }
+  .box .unter { font-size:30px; display:flex; justify-content:space-between; gap:20px; line-height:1.3; }
+  .punkt { font-size:40px; font-weight:700; padding:18px 0 14px; border-top:1px solid var(--hair); display:flex; align-items:center; gap:24px; }
+  .punkt:last-child { border-bottom:1px solid var(--hair); }
+  .punkt:before { content:""; width:14px; height:14px; border-radius:50%; background:var(--red); flex:none; margin-top:-4px; }
+  .fuss { font-size:34px; color:var(--ink); text-align:center; font-weight:600; }
+  .flex { flex:1; }
+  h1.zwei { white-space:normal; font-size:150px; line-height:1.05; }
+  .tel { font-size:68px; font-weight:700; line-height:1.05; margin:12px 0 8px; }
+  .gang { text-align:center; padding:18px 0; border-top:1px solid var(--hair); }
+  .gang:last-of-type { border-bottom:1px solid var(--hair); }
+  .kat { font-size:24px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--red); }
+  .gn { font-size:40px; font-weight:700; margin-top:8px; line-height:1.15; }
+  .go { font-size:32px; font-weight:600; margin-top:8px; line-height:1.25; }
+  .gb { font-size:28px; color:var(--muted); margin-top:6px; line-height:1.3; }
+  #s > * { flex-shrink:0; }
+</style>
+</head>
+<body>
+<div id="s"></div>
+<script src="../insulaner-player/inhalte.js"></script>
+<script>
+var LOGO = '../insulaner-player/logo.png';
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function zeilen(g){var h='<div class="liste">';for(var i=0;i<g.length;i++){var x=g[i];
+  h+='<div class="zeile"><div class="kopf"><span class="name">'+esc(x.name)+'</span><span class="preis">'+esc(x.preis)+'</span></div>'+
+     (x.beschreibung?'<div class="beschr">'+esc(x.beschreibung)+'</div>':'')+'</div>';}return h+'</div>';}
+function sp(px){return '<div style="height:'+px+'px"></div>';}
+var FUSS = {
+  'Willkommen':'Komm vorbei – dein Wohnzimmer im Frankenberger Viertel.',
+  'Feiern im Insulaner':'',
+  'Weihnachtsbrunch':'Komm vorbei – wir freuen uns auf dich.',
+  'Silvestermenü':'Feier mit uns ins neue Jahr.',
+  'Feiertage':'',
+  'Mittagstisch':'Komm vorbei – dein Mittag im Wohnzimmer wartet.'
+};
+function render(f){
+  var s=document.getElementById('s'), h='<img class="logo" src="'+LOGO+'">', key=f.titel||'Mittagstisch';
+  if(f.typ==='aktion'){
+    h+='<div class="flex"></div><div class="mitte">'+(f.label?'<span class="pille">'+esc(f.label)+'</span>':'')+sp(56)+
+       '<h1>'+esc(f.titel)+'</h1>'+sp(56)+(f.datum?'<p class="datum">'+esc(f.datum)+'</p>':'')+sp(28)+
+       (f.text?'<p class="text">'+esc(f.text)+'</p>':'')+'</div><div class="flex"></div>';
+  } else if(f.typ==='angebot'){
+    var p='';for(var i=0;i<f.punkte.length;i++)p+='<div class="punkt">'+esc(f.punkte[i])+'</div>';
+    h+='<div class="flex"></div><div><span class="pille">'+esc(f.label)+'</span></div>'+sp(24)+'<h1>'+esc(f.titel)+'</h1>'+sp(20)+
+       '<p class="text">'+esc(f.text)+'</p>'+sp(28)+'<div>'+p+'</div>'+sp(30)+
+       '<div class="box"><div class="bn">'+esc(f.box.titel)+'</div><div class="unter"><span>'+esc(f.box.text)+'</span></div></div>'+
+       '<div class="flex"></div><p class="fuss">'+esc(f.kontakt)+'</p>';
+  } else if(f.typ==='karte' && f.box){
+    h+='<div class="flex"></div><div class="mitte"><span class="pille">'+esc(f.label)+'</span></div>'+sp(20)+
+       '<h1 class="mitte">'+esc(f.titel)+'</h1>'+sp(18)+
+       (f.zeitraum?'<p class="datum mitte">'+esc(f.zeitraum)+'</p>'+sp(20):'')+
+       (f.text?'<p class="text mitte">'+esc(f.text)+'</p>'+sp(20):'')+zeilen(f.gerichte)+sp(26)+
+       '<div class="box"><div class="lbl">'+esc(f.box.label)+'</div><div class="tel">'+esc(f.box.name)+'</div>'+
+       '<div class="unter"><span>'+esc(f.box.text)+'</span></div></div><div class="flex"></div>';
+  } else if(f.typ==='karte' && f.titel==='Das Menü'){
+    var g='';for(var i=0;i<f.gerichte.length;i++){var x=f.gerichte[i];
+      if(/nach Wahl/.test(x.name)){var opts=x.beschreibung.split(' · ');
+        g+='<div class="gang"><div class="kat">'+esc(x.name)+'</div>';
+        for(var o=0;o<opts.length;o++)g+='<div class="go">'+esc(opts[o])+'</div>';
+        g+='</div>';}
+      else{var teile=x.beschreibung.split(' · '),kat=teile.shift();
+        g+='<div class="gang"><div class="kat">'+esc(kat)+'</div><div class="gn">'+esc(x.name)+'</div><div class="gb">'+esc(teile.join(' · '))+'</div></div>';}}
+    h+='<div class="flex"></div><div class="mitte"><span class="pille">'+esc(f.label)+' · ab 17:00 Uhr</span></div>'+sp(18)+
+       '<h1 class="mitte">'+esc(f.titel)+'</h1>'+sp(20)+g+sp(20)+'<p class="text mitte">'+esc(f.text)+'</p><div class="flex"></div>';
+  } else if(f.typ==='karte'){
+    h+='<div class="flex"></div><div class="mitte"><span class="pille">'+esc(f.label)+'</span></div>'+sp(34)+
+       '<h1 class="mitte zwei">'+esc(f.titel)+'</h1>'+sp(40)+zeilen(f.gerichte)+sp(50)+
+       (f.text?'<p class="fuss">'+esc(f.text)+'</p>':'')+'<div class="flex"></div>';
+  } else {
+    var mittag=f.typ==='mittagstisch';
+    h+='<div class="flex"></div><h1 class="mitte">'+esc(key)+'</h1>'+sp(36)+
+       '<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">'+
+         (mittag?'<span class="pille">Diese Woche</span><span class="datum">'+esc(f.zeitraum)+'</span>':
+                 (f.label?'<span class="pille">'+esc(f.label)+'</span>':''))+'</div>'+
+       (mittag?sp(16)+'<p class="text">'+esc(f.zeiten)+'</p>':'')+sp(36)+zeilen(f.gerichte)+
+       (f.suppe?sp(44)+'<div class="box"><div class="lbl">Tagessuppe</div><div class="bn">'+esc(f.suppe.name)+
+          '</div><div class="unter"><span>'+esc(f.suppe.beschreibung)+'</span><b>'+esc(f.suppe.preis)+'</b></div></div>':'')+
+       '<div class="flex"></div>'+(FUSS[key]?'<p class="fuss">'+esc(FUSS[key])+'</p>':(f.text?'<p class="fuss">'+esc(f.text)+'</p>':''));
+  }
+  s.innerHTML=h;
+  // Überschriften auf Breite einpassen
+  var max=900, hs=s.querySelectorAll('h1, .bn');
+  for(var j=0;j<hs.length;j++){var el=hs[j],fs=parseFloat(getComputedStyle(el).fontSize),lim=el.classList.contains('bn')?810:max;
+    el.style.display='inline-block';while(el.scrollWidth>lim&&fs>40){fs-=4;el.style.fontSize=fs+'px';}el.style.display='';}
+}
+window.zeige=function(i){render(window.INHALTE[i]);};
+</script>
+</body>
+</html>
