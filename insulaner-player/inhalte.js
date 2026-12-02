@@ -120,7 +120,7 @@ var INHALTE = [
     text: "4 Gänge, Hauptgang und Dessert nach Wahl. Inklusive 1 Glas Sekt oder alkoholfreie Alternative.",
     gerichte: [
       { name: "4-Gänge-Menü", beschreibung: "pro Person", preis: "64,90 €" },
-      { name: "Weinbegleitung", beschreibung: "passende Weine zu jedem Gang · p. P.", preis: "19,90 €" },
+      { name: "Weinbegleitung", beschreibung: "passende Weine · p. P.", preis: "19,90 €" },
       { name: "Alkoholfreie Begleitung", beschreibung: "kreative Drinks · p. P.", preis: "14,90 €" }
     ],
     box: { label: "Reservierung erforderlich", name: "0241 16025222", text: "oder über insulaner-aachen.com" },
