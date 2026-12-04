@@ -34,6 +34,8 @@
      von: "2026-12-01"   -> erst ab diesem Tag zeigen
      bis: "2026-12-26"   -> nach diesem Tag automatisch ausblenden
      aktiv: false        -> Folie vorübergehend ausschalten
+     website: "<Menü-ID>" -> Special ist mit der Website-Karte verknüpft: wird dort zum selben
+                            Datum ein-/ausgeblendet, Gerichte und Preise werden übernommen
 
   Wichtig: Jede Folie endet mit einem Komma, Texte stehen in "Anführungszeichen".
 */
@@ -60,6 +62,7 @@ var INHALTE = [
     typ: "karte",
     label: "Mo – Fr · 16:00 – 18:00 Uhr",
     titel: "Feierabend im Wohnzimmer",
+    website: "e95edaf4-9d5c-450c-9a4e-74bde3cadcf8",
     text: "Jacke aus, Füße hoch – dein Feierabend fängt hier an.",
     gerichte: [
       { name: "Bier + Frikadelle", beschreibung: "Kölsch, Bitburger 0,3 l oder alkoholfreies Bier · hausgemachte Frikadelle mit Senf", preis: "6,50 €" },
@@ -72,6 +75,7 @@ var INHALTE = [
     typ: "karte",
     label: "Nur im Winter",
     titel: "Winteraktion",
+    website: "298d9ea6-8ee1-4148-a127-7cf31f5ae05f",
     text: "Warm werden im Wohnzimmer.",
     gerichte: [
       { name: "Grünkohleintopf", beschreibung: "Mit knusprigem Ciabatta", preis: "9,90 €" },
@@ -102,6 +106,7 @@ var INHALTE = [
     typ: "karte",
     label: "2. Weihnachtstag",
     titel: "Weihnachtsbrunch",
+    website: "32c012cd-54c0-420a-8d4c-e14e9a3b0935",
     zeitraum: "Sa, 26.12. · 10:00 – 13:00 Uhr",
     text: "Buffet mit feinen kalten & süßen Spezialitäten. Warm: Mini-Schnitzel mit Rahmchampignons, Rosmarin-Drillingen und Wintergemüse – auch vegetarisch. Inklusive Filterkaffee, Tee, Säfte, Wasser & Apfel-Zimt-Punsch.",
     gerichte: [
@@ -119,6 +124,8 @@ var INHALTE = [
     typ: "karte",
     label: "Genussvoll ins neue Jahr",
     titel: "Silvestermenü",
+    website: "549fb0ea-b244-47c9-b6ee-c934a1dfa1fd",   // Website: nur ein-/ausblenden, Inhalt dort ist ausführlicher
+    websiteNurAnzeigen: true,
     zeitraum: "Do, 31.12. · ab 17:00 Uhr",
     text: "4 Gänge, Hauptgang und Dessert nach Wahl. Inklusive 1 Glas Sekt oder alkoholfreie Alternative.",
     gerichte: [
@@ -135,6 +142,8 @@ var INHALTE = [
     typ: "karte",
     label: "Silvester · 31.12.",
     titel: "Das Menü",
+    website: "549fb0ea-b244-47c9-b6ee-c934a1dfa1fd",   // Website: nur ein-/ausblenden, Inhalt dort ist ausführlicher
+    websiteNurAnzeigen: true,
     text: "Vegane und vegetarische Gerichte sind markiert. Bitte sag uns vorab Bescheid bei Allergien.",
     gerichte: [
       { name: "Winterlicher Insulaner-Salat", beschreibung: "Vorspeise · geschmorte Champignons, Apfel, geröstete Nüsse, Balsamico-Feigen-Vinaigrette · vegan", preis: "" },

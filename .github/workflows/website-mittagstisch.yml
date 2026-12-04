@@ -1,6 +1,6 @@
-name: Website-Mittagstisch abgleichen
+name: Website abgleichen (Mittagstisch & Specials)
 
-# Gleicht die Wix-Karte "Mittagstisch" auf insulaner-aachen.com mit der TV-Folie ab.
+# Gleicht die Speisekarten auf insulaner-aachen.com (Wix) mit den TV-Folien ab.
 on:
   schedule:
     - cron: "15 4 * * *"   # täglich 05:15 (Winter) / 06:15 (Sommer) deutscher Zeit
@@ -14,6 +14,10 @@ on:
         description: "Nur anzeigen, nichts ändern"
         type: boolean
         default: true
+      heute:
+        description: "Testdatum JJJJ-MM-TT (leer = heute)"
+        type: string
+        default: ""
 
 concurrency:
   group: website-mittagstisch
@@ -31,9 +35,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Mittagstisch abgleichen
+      - name: Website abgleichen
         env:
           WIX_API_KEY: ${{ secrets.WIX_API_SECRET }}
           WIX_SITE_ID: 0824ced4-efc2-4da3-a189-944a6d91c8af
+          HEUTE: ${{ inputs.heute }}
           PROBELAUF: ${{ github.event_name == 'workflow_dispatch' && inputs.probelauf && 'true' || 'false' }}
-        run: node automatisierung/website-mittagstisch.mjs
+        run: node automatisierung/website-abgleich.mjs
