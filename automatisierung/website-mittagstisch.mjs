@@ -17,7 +17,9 @@ const SEKTION_GERICHTE = "5e52ceed-1a1f-4a10-8e00-05f3b7aad0a7";
 const SEKTION_SUPPE = "6e010dc4-34ad-44ce-a412-a9226b1585a2";
 const BASE = "https://www.wixapis.com/restaurants";
 
-const KEY = process.env.WIX_API_KEY;
+const KEY = (process.env.WIX_API_KEY || "").trim();
+// Nur Form prüfen, den Schlüssel nie ausgeben
+console.log(`Schlüssel: ${KEY.length} Zeichen, Form ${KEY.startsWith("IST.") ? "API-Schlüssel (IST.)" : "unbekannt"}`);
 const SITE = process.env.WIX_SITE_ID;
 const PROBELAUF = process.env.PROBELAUF === "true";
 const HEUTE = process.env.HEUTE || new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
