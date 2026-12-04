@@ -175,6 +175,21 @@ var INHALTE = [
     bis: "2026-12-04"
   },
 
+  // Mittagstisch 07.12. – 11.12. (erscheint ab Samstag, 05.12.)
+  {
+    typ: "mittagstisch",
+    zeitraum: "07.12. – 11.12.",
+    zeiten: "Mo – Fr · 12:00 – 15:00 Uhr",
+    gerichte: [
+      { name: "Französisches Marktbrot", beschreibung: "Mit Salat und Dressing nach Wahl", preis: "8,90 €" },
+      { name: "Hähnchencurry", beschreibung: "Mit Basmatireis", preis: "9,90 €" },
+      { name: "Speckrahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
+    ],
+    suppe: { name: "Maronensuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
+    von: "2026-12-05",
+    bis: "2026-12-11"
+  },
+
   // Werbung auf unserem Fernseher – für andere Unternehmen
   {
     typ: "angebot",
