@@ -33,7 +33,7 @@ jobs:
           node-version: 20
       - name: Mittagstisch abgleichen
         env:
-          WIX_API_KEY: ${{ secrets.WIX_API_KEY }}
+          WIX_API_KEY: ${{ secrets.WIX_API_SECRET }}
           WIX_SITE_ID: 0824ced4-efc2-4da3-a189-944a6d91c8af
           PROBELAUF: ${{ github.event_name == 'workflow_dispatch' && inputs.probelauf && 'true' || 'false' }}
         run: node automatisierung/website-mittagstisch.mjs
