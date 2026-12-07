@@ -85,7 +85,7 @@ async function sektionAbgleichen(sektionId, soll) {
       if (it.visible === false) a.visible = true;
       if (Object.keys(a).length) {
         notiere(`${it.name} ${it.priceInfo?.price ?? ""} → ${s.name} ${s.preis}${a.description !== undefined ? ` („${s.beschreibung}“)` : ""}`);
-        if (!PROBELAUF) await wix("PATCH", `/menus-item/v1/items/${it.id}`, { item: { id: it.id, revision: it.revision, ...a } });
+        if (!PROBELAUF) await wix("PATCH", `/menus-item/v1/items/${it.id}`, { item: { id: it.id, revision: it.revision, priceInfo: { price: s.preis }, ...a } }); // Wix verlangt den Preis bei jeder Änderung
       }
     } else if (s && !it) {
       notiere(`Neues Gericht: ${s.name} ${s.preis}`);
@@ -95,7 +95,7 @@ async function sektionAbgleichen(sektionId, soll) {
       }
     } else if (!s && it && it.visible !== false) {
       notiere(`Ausblenden: ${it.name}`);
-      if (!PROBELAUF) await wix("PATCH", `/menus-item/v1/items/${it.id}`, { item: { id: it.id, revision: it.revision, visible: false } });
+      if (!PROBELAUF) await wix("PATCH", `/menus-item/v1/items/${it.id}`, { item: { id: it.id, revision: it.revision, ...(it.priceInfo ? { priceInfo: { price: it.priceInfo.price } } : {}), visible: false } });
     }
   }
   if (!PROBELAUF && neueIds.length !== ids.length) {
