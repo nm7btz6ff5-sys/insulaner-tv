@@ -134,7 +134,7 @@
   var NEU_LADEN_MIN = 10;                     // so oft wird inhalte.js neu geholt
   var buehne = document.getElementById('buehne');
   var hinweis = document.getElementById('hinweis');
-  var folien = [], index = -1, timer = null, aktuell = null, hinweisTimer = null;
+  var folien = [], index = -1, timer = null, aktuell = null, hinweisTimer = null, festAktuell = '';
   var START_VERSION = window.PLAYER_VERSION;
 
   // ---------- Bühne an Bildschirm anpassen ----------
@@ -174,10 +174,24 @@
     if (f.bis && h > f.bis) return false;
     return true;
   }
+  // fest: { tag: "2026-12-07", von: "12:00", bis: "15:00" } -> in dieser Zeit läuft nur diese Folie
+  function istFest(f) {
+    if (!f.fest || (f.fest.tag && f.fest.tag !== heute())) return false;
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var jetzt = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    return jetzt >= (f.fest.von || '00:00') && jetzt < (f.fest.bis || '24:00');
+  }
   function aktiveFolien() {
-    var liste = (window.INHALTE || []), out = [];
-    for (var i = 0; i < liste.length; i++) if (gueltig(liste[i])) out.push(liste[i]);
-    return out;
+    var liste = (window.INHALTE || []), out = [], fest = [];
+    for (var i = 0; i < liste.length; i++) if (gueltig(liste[i])) {
+      out.push(liste[i]);
+      if (istFest(liste[i])) fest.push(liste[i]);
+    }
+    return fest.length ? fest : out;
+  }
+  function festKennung() {
+    var l = aktiveFolien();
+    return l.length && istFest(l[0]) ? JSON.stringify(l) : '';
   }
 
   function qrHtml(liste) {
@@ -284,6 +298,13 @@
     clearTimeout(timer);
     folien = aktiveFolien();
     if (!folien.length) return leer();
+    var kennung = festKennung();
+    if (kennung !== festAktuell) { festAktuell = kennung; index = -1; schritt = 1; }
+    else if (kennung && folien.length === 1 && folien[0].typ !== 'video') {
+      // feste Folie steht schon: stehen lassen statt neu einblenden
+      timer = setTimeout(function () { weiter(); }, 60000);
+      return;
+    }
     index = (index + (schritt || 1) + folien.length) % folien.length;
     var f = folien[index];
     var el = baue(f);
@@ -339,6 +360,9 @@
     document.body.appendChild(s);
   }
   setInterval(inhalteNeuLaden, NEU_LADEN_MIN * 60000);
+
+  // Beginn und Ende einer festen Folie pünktlich umschalten
+  setInterval(function () { if (aktuell && festKennung() !== festAktuell) weiter(); }, 10000);
 
   // Einmal am Tag um 5 Uhr komplett neu laden (hält den TV-Browser frisch)
   setInterval(function () {
