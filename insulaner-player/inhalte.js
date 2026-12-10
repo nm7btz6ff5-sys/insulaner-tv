@@ -202,6 +202,21 @@ var INHALTE = [
     fest: { tag: "2026-12-07", von: "12:00", bis: "15:00" }
   },
 
+  // Mittagstisch 14.12. – 18.12. (erscheint ab Samstag, 12.12.)
+  {
+    typ: "mittagstisch",
+    zeitraum: "14.12. – 18.12.",
+    zeiten: "Mo – Fr · 12:00 – 15:00 Uhr",
+    gerichte: [
+      { name: "Brathering", beschreibung: "Kalt serviert, mit Bratkartoffeln und Salat", preis: "10,90 €" },
+      { name: "Vegetarische Reispfanne", beschreibung: "", preis: "8,90 €" },
+      { name: "Paprikarahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
+    ],
+    suppe: { name: "Zucchinicremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
+    von: "2026-12-12",
+    bis: "2026-12-18"
+  },
+
   // Werbung auf unserem Fernseher – für andere Unternehmen
   {
     typ: "angebot",
