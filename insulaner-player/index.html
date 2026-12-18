@@ -172,6 +172,7 @@
     var h = heute();
     if (f.von && h < f.von) return false;
     if (f.bis && h > f.bis) return false;
+    if (f.fest && f.fest.nur && !istFest(f)) return false;   // nur im festen Zeitfenster zeigen
     return true;
   }
   // fest: { tag: "2026-12-07", von: "12:00", bis: "15:00" } -> in dieser Zeit läuft nur diese Folie

@@ -36,6 +36,7 @@
      aktiv: false        -> Folie vorübergehend ausschalten
      fest: { tag: "2026-12-07", von: "12:00", bis: "15:00" }
                          -> an diesem Tag läuft in dieser Zeit nur diese Folie (ohne tag: jeden Tag)
+                            mit nur: true erscheint die Folie außerhalb des Zeitfensters gar nicht
      website: "<Menü-ID>" -> Special ist mit der Website-Karte verknüpft: wird dort zum selben
                             Datum ein-/ausgeblendet, Gerichte und Preise werden übernommen
 
@@ -45,7 +46,7 @@
 // Wie lange jede Folie stehen bleibt (in Sekunden). 180 = 3 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
 // Technisch: wird bei Änderungen am Player erhöht, damit der Fernseher neu lädt
-var PLAYER_VERSION = "2026-12-07-1";
+var PLAYER_VERSION = "2026-12-18-1";
 
 var STANDARD_SEKUNDEN = 180;
 
@@ -230,6 +231,15 @@ var INHALTE = [
     suppe: { name: "Zucchinicremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
     von: "2026-12-19",
     bis: "2026-12-23"
+  },
+
+  // Hochzeit Katja & Daniel – heute 11:30–17:00 Uhr nur diese Folie
+  {
+    typ: "bild",
+    datei: "medien/hochzeit-katja-daniel.png",
+    von: "2026-12-18",
+    bis: "2026-12-18",
+    fest: { tag: "2026-12-18", von: "11:30", bis: "17:00", nur: true }
   },
 
   // Werbung auf unserem Fernseher – für andere Unternehmen
