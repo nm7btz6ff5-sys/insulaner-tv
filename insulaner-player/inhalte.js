@@ -217,6 +217,21 @@ var INHALTE = [
     bis: "2026-12-18"
   },
 
+  // Mittagstisch 21.12. – 23.12. (nur Mo – Mi, erscheint ab Samstag, 19.12.)
+  {
+    typ: "mittagstisch",
+    zeitraum: "21.12. – 23.12.",
+    zeiten: "Mo – Mi · 12:00 – 15:00 Uhr",
+    gerichte: [
+      { name: "Brathering", beschreibung: "Kalt serviert, mit Bratkartoffeln und Salat", preis: "10,90 €" },
+      { name: "Vegetarische Reispfanne", beschreibung: "", preis: "8,90 €" },
+      { name: "Paprikarahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
+    ],
+    suppe: { name: "Zucchinicremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
+    von: "2026-12-19",
+    bis: "2026-12-23"
+  },
+
   // Werbung auf unserem Fernseher – für andere Unternehmen
   {
     typ: "angebot",
