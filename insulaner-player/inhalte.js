@@ -46,7 +46,7 @@
 // Wie lange jede Folie stehen bleibt (in Sekunden). 180 = 3 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
 // Technisch: wird bei Änderungen am Player erhöht, damit der Fernseher neu lädt
-var PLAYER_VERSION = "2026-12-18-1";
+var PLAYER_VERSION = "2026-12-26-1";
 
 var STANDARD_SEKUNDEN = 180;
 
@@ -119,7 +119,8 @@ var INHALTE = [
       { name: "Kinder bis 3 Jahre", beschreibung: "", preis: "kostenlos" }
     ],
     box: { label: "Jetzt Tisch reservieren", name: "0241 16025222", text: "oder über insulaner-aachen.com" },
-    bis: "2026-12-26"
+    bis: "2026-12-26",
+    fest: { tag: "2026-12-26", von: "00:00", bis: "13:00" }
   },
 
   // Silvestermenü 31.12. – Preise
@@ -137,7 +138,8 @@ var INHALTE = [
       { name: "Alkoholfreie Begleitung", beschreibung: "kreative Drinks · p. P.", preis: "14,90 €" }
     ],
     box: { label: "Reservierung erforderlich", name: "0241 16025222", text: "oder über insulaner-aachen.com" },
-    bis: "2026-12-31"
+    bis: "2026-12-31",
+    fest: { tag: "2026-12-26" }   // am 26.12. ganztägig
   },
 
   // Silvestermenü 31.12. – die Gänge
@@ -154,7 +156,8 @@ var INHALTE = [
       { name: "Hauptgang nach Wahl", beschreibung: "Omas Rheinischer Sauerbraten · Gebratene Hähnchenbrust · Mediterranes Kartoffelgratin (vegetarisch) · Knuspriges veganes Schnitzel", preis: "" },
       { name: "Dessert nach Wahl", beschreibung: "Kleiner Kaiserschmarrn mit Apfelkompott & Vanilleeis · Veganes Schokoladenmousse mit Sauerkirschragout", preis: "" }
     ],
-    bis: "2026-12-31"
+    bis: "2026-12-31",
+    fest: { tag: "2026-12-26" }   // am 26.12. ganztägig
   },
 
   // Öffnungszeiten an den Feiertagen
