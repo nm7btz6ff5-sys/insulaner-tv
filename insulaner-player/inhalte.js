@@ -46,7 +46,7 @@
 // Wie lange jede Folie stehen bleibt (in Sekunden). 180 = 3 Minuten.
 // Einzelne Folie anders? Bei der Folie z. B. sekunden: 30 eintragen.
 // Technisch: wird bei Änderungen am Player erhöht, damit der Fernseher neu lädt
-var PLAYER_VERSION = "2026-12-28-1";
+var PLAYER_VERSION = "2026-12-28-2";
 
 var STANDARD_SEKUNDEN = 180;
 
@@ -236,7 +236,7 @@ var INHALTE = [
     bis: "2026-12-23"
   },
 
-  // Mittagstisch 28.12. – 30.12. (nur Mo – Mi, ohne Tagessuppe)
+  // Mittagstisch 28.12. – 30.12. (nur Mo – Mi)
   {
     typ: "mittagstisch",
     zeitraum: "28.12. – 30.12.",
@@ -246,6 +246,7 @@ var INHALTE = [
       { name: "Knödelteller", beschreibung: "Semmelknödel in Champignonrahmsoße, dazu ein kleiner Salat", preis: "9,90 €" },
       { name: "Champignonrahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
     ],
+    suppe: { name: "Selleriecremesuppe", beschreibung: "Mit knusprigem Ciabatta", preis: "5,90 €" },
     von: "2026-12-28",
     bis: "2026-12-30"
   },
