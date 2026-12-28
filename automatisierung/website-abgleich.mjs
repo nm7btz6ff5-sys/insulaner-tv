@@ -98,8 +98,16 @@ async function sektionAbgleichen(sektionId, soll) {
       if (!PROBELAUF) await wix("PATCH", `/menus-item/v1/items/${it.id}`, { item: { id: it.id, revision: it.revision, ...(it.priceInfo ? { priceInfo: { price: it.priceInfo.price } } : {}), visible: false } });
     }
   }
-  if (!PROBELAUF && neueIds.length !== ids.length) {
-    await wix("PATCH", `/menus-section/v1/sections/${section.id}`, { section: { id: section.id, revision: section.revision, itemIds: neueIds } });
+  // Abschnitt ohne Gerichte (z. B. Woche ohne Tagessuppe) samt Überschrift ausblenden, sonst einblenden
+  const sichtbar = soll.length > 0;
+  const s = {};
+  if (neueIds.length !== ids.length) s.itemIds = neueIds;
+  if ((section.visible !== false) !== sichtbar) {
+    notiere(`Abschnitt „${section.name}“ ${sichtbar ? "einblenden" : "ausblenden"}`);
+    s.visible = sichtbar;
+  }
+  if (!PROBELAUF && Object.keys(s).length) {
+    await wix("PATCH", `/menus-section/v1/sections/${section.id}`, { section: { id: section.id, revision: section.revision, ...s } });
   }
 }
 
