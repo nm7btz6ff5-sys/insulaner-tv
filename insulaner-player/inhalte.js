@@ -260,6 +260,22 @@ var INHALTE = [
     fest: { tag: "2026-12-18", von: "11:30", bis: "17:00", nur: true }
   },
 
+  // Guten Rutsch 2027 – läuft allein: 31.12. ganztägig und 01.01. bis 10:00 Uhr, danach normaler Ablauf
+  {
+    typ: "bild",
+    datei: "medien/guten-rutsch-2027.png",
+    von: "2026-12-31",
+    bis: "2026-12-31",
+    fest: { tag: "2026-12-31", nur: true }
+  },
+  {
+    typ: "bild",
+    datei: "medien/guten-rutsch-2027.png",
+    von: "2027-01-01",
+    bis: "2027-01-01",
+    fest: { tag: "2027-01-01", von: "00:00", bis: "10:00", nur: true }
+  },
+
   // Werbung auf unserem Fernseher – für andere Unternehmen
   {
     typ: "angebot",
