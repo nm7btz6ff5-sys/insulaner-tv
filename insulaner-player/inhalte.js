@@ -251,6 +251,21 @@ var INHALTE = [
     bis: "2026-12-30"
   },
 
+  // Mittagstisch 04.01. – 08.01. (erscheint ab Samstag, 02.01.)
+  {
+    typ: "mittagstisch",
+    zeitraum: "04.01. – 08.01.",
+    zeiten: "Mo – Fr · 12:00 – 15:00 Uhr",
+    gerichte: [
+      { name: "Tomate-Mozzarella-Baguette", beschreibung: "Mit Salat und Dressing nach Wahl", preis: "8,90 €" },
+      { name: "Spaghetti aglio e olio", beschreibung: "", preis: "8,90 €" },
+      { name: "Paprikarahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
+    ],
+    suppe: { name: "Kartoffel-Pastinaken-Suppe", beschreibung: "", preis: "6,40 €" },
+    von: "2027-01-02",
+    bis: "2027-01-08"
+  },
+
   // Hochzeit Katja & Daniel – heute 11:30–17:00 Uhr nur diese Folie
   {
     typ: "bild",
