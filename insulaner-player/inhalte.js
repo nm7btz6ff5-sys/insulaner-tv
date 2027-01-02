@@ -261,7 +261,7 @@ var INHALTE = [
       { name: "Spaghetti aglio e olio", beschreibung: "", preis: "8,90 €" },
       { name: "Paprikarahmschnitzel", beschreibung: "Mit Pommes und kleinem Salat", preis: "10,90 €" }
     ],
-    suppe: { name: "Kartoffel-Pastinaken-Suppe", beschreibung: "", preis: "6,40 €" },
+    suppe: { name: "Kartoffel-Pastinaken-Suppe", beschreibung: "Mit knusprigem Ciabatta", preis: "6,40 €" },
     von: "2027-01-02",
     bis: "2027-01-08"
   },
